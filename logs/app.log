@@ -1,0 +1,43 @@
+2026-05-26 13:19:37,027 INFO npi: Serving via waitress on 127.0.0.1:7180
+2026-05-26 13:19:37,056 INFO waitress: Serving on http://127.0.0.1:7180
+2026-05-26 13:20:42,785 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:20:43,229 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:21:29,346 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:21:29,413 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:22:26,679 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:22:26,740 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:30:53,667 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:30:53,879 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:55:05,222 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:55:05,363 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:56:45,915 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 13:56:45,982 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path= ad_enabled=False envs=['PROD', 'TEST', 'DEV']
+2026-05-26 13:58:33,499 ERROR asyncio: Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python314\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-05-26 15:23:21,075 INFO npi.config: Loading config from C:\NPI_New\config.json
+2026-05-26 15:23:21,078 INFO npi.config: Config loaded: 3 environments, ad_enabled=False
+2026-05-26 15:24:25,819 INFO npi.config: Loading config from C:\NPI_New\config.json
+2026-05-26 15:24:25,820 INFO npi.config: Config loaded: 3 environments, ad_enabled=False
+2026-05-26 15:24:26,083 INFO httpx: HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,090 INFO httpx: HTTP Request: GET http://testserver/NPI/ "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,321 INFO httpx: HTTP Request: GET http://testserver/NPI/static/css/app.css "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,361 INFO httpx: HTTP Request: GET http://testserver/NPI/static/js/app.js "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,401 INFO httpx: HTTP Request: GET http://testserver/NPI/static/js/migration.js "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,413 INFO httpx: HTTP Request: GET http://testserver/NPI/static/vendor/bootstrap/bootstrap.min.css "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,419 INFO httpx: HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-05-26 15:24:26,453 INFO httpx: HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-05-26 15:25:30,911 INFO npi.config: Loading config from C:\NPI_New\config.json
+2026-05-26 15:25:30,912 INFO npi.config: Config loaded: 3 environments, ad_enabled=False
+2026-05-26 15:25:31,020 INFO httpx: HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-05-26 15:52:45,761 INFO npi.config: Loading config from C:\NPI_New\config.json
+2026-05-26 15:52:45,769 INFO npi.config: Config loaded: 3 environments, ad_enabled=False
+2026-05-26 15:52:46,180 INFO npi: Serving via uvicorn on 127.0.0.1:7180
+2026-05-26 15:52:46,430 INFO npi: NPI started: host=127.0.0.1 port=7180 root_path=/NPI ad_enabled=False envs=['PROD', 'TEST', 'DEV']

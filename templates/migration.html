@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Migrate — NPI{% endblock %}
+{% block content %}
+
+<div class="row g-3">
+  <!-- Left: Route & Filters -->
+  <div class="col-lg-5 animate-in">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="card-section-title">Route</div>
+
+        <label class="form-label">Source environment</label>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <select id="sourceEnv" class="form-select" style="flex:1">
+            {% for env in env_names %}<option value="{{ env }}">{{ env }}</option>{% endfor %}
+          </select>
+          <span id="sourceBadge" class="env-badge"></span>
+        </div>
+
+        <div class="route-arrow-wrap">
+          <div class="route-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          </div>
+          <button type="button" class="btn btn-icon swap-btn" id="swapEnvBtn" title="Swap source and target">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </button>
+        </div>
+
+        <label class="form-label">Target environment</label>
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <select id="targetEnv" class="form-select" style="flex:1">
+            {% for env in env_names %}<option value="{{ env }}">{{ env }}</option>{% endfor %}
+          </select>
+          <span id="targetBadge" class="env-badge"></span>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="card-section-title">Filters</div>
+
+        <label class="form-label">Name contains</label>
+        <input id="nameFilter" class="form-control mb-3" placeholder="e.g. checkout" />
+
+        <button class="collapse-toggle" id="advancedToggle" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          Specific IDs
+        </button>
+        <div id="advancedSection" class="mt-2" style="display:none">
+          <textarea id="objectIds" class="form-control" rows="3" placeholder="Comma-separated: id1, id2, id3"></textarea>
+          <p class="text-tertiary mt-1" style="font-size:.75rem;margin-bottom:0">Or use Preview below to browse and select items visually.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Object Type & Actions -->
+  <div class="col-lg-7 animate-in">
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="card-section-title">Object type</div>
+        <div id="typeGrid" class="d-flex flex-wrap gap-2">
+          {% set type_descriptions = {
+            'Dashboard': 'Custom dashboards and tiles',
+            'ManagementZone': 'Logical environment segments',
+            'AutoTag': 'Automatic tagging rules',
+            'AlertingProfile': 'Alert filtering and routing',
+            'Notification': 'Alert notification channels',
+            'SyntheticMonitor': 'Browser & HTTP monitors',
+            'Slo': 'Service level objectives',
+            'MetricEvent': 'Custom metric alert rules',
+            'RequestAttribute': 'Request attribute capture rules',
+            'MaintenanceWindow': 'Scheduled maintenance periods',
+            'KeyRequest': 'Key request definitions (service-scoped)'
+          } %}
+          {% for t in object_types %}
+            <button type="button" class="type-chip" data-value="{{ t }}" title="{{ type_descriptions.get(t, t) }}">
+              {{ t }}
+            </button>
+          {% endfor %}
+        </div>
+        <div id="typeInfoSlot" class="mt-2"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="card-section-title mb-0">Actions</div>
+          <div id="envStatus" class="d-flex align-items-center gap-3" style="font-size:.8125rem;color:var(--text-tertiary)"></div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+          <button id="btnPreview" class="btn btn-secondary">Preview</button>
+          {% if user.role in ('Admin','Operator') %}
+            <button id="btnExecute" class="btn btn-primary" disabled>
+              Execute migration <span id="executeCount"></span>
+            </button>
+          {% else %}
+            <button class="btn btn-secondary" disabled title="Viewer role cannot execute">Execute (read-only)</button>
+          {% endif %}
+          <div id="busy" class="ms-auto d-flex align-items-center gap-2 d-none" style="color:var(--text-tertiary);font-size:.8125rem">
+            <div class="spinner"></div>
+            <span id="busyText">Working…</span>
+          </div>
+        </div>
+
+        <div id="alertSlot" class="mt-3"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Result panel -->
+<div class="card mt-3 d-none animate-in" id="resultCard">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <span class="card-section-title mb-0" id="resultTitle">Preview</span>
+        <span id="resultMeta" class="text-tertiary" style="font-size:.8125rem"></span>
+      </div>
+      <div id="selectionInfo" class="d-flex align-items-center gap-2" style="font-size:.8125rem">
+        <span id="selectionCount" class="text-accent fw-medium"></span>
+        <button id="btnSelectAll" class="btn btn-ghost btn-sm" type="button" style="display:none">Select all</button>
+        <button id="btnDeselectAll" class="btn btn-ghost btn-sm" type="button" style="display:none">Deselect all</button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap mb-3" id="resultSearchWrap" style="display:none">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="resultSearch" class="form-control" placeholder="Search items…" />
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table" id="resultTable">
+        <thead>
+          <tr>
+            <th style="width:40px"><input type="checkbox" class="check-input" id="selectAll" title="Select all" /></th>
+            <th style="width:35%">Name</th>
+            <th class="text-mono">Source ID</th>
+            <th class="text-mono">Target ID</th>
+            <th style="width:80px">Status</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ root_path }}/static/js/migration.js"></script>
+{% endblock %}

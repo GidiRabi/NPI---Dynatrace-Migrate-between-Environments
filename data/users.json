@@ -1,0 +1,26 @@
+[
+  {
+    "id": "ab0283be-796d-4e21-90d1-7a32b57c985a",
+    "type": "adGroup",
+    "name": "DT-Migration-Admins",
+    "display_name": "DT Migration Admins",
+    "role": "Admin",
+    "added_at": "2026-05-26T10:21:36.373709Z"
+  },
+  {
+    "id": "ece0f6d6-e302-4d8e-8315-22dc21d72bf5",
+    "type": "adGroup",
+    "name": "DT-Migration-Operators",
+    "display_name": "DT Migration Operators",
+    "role": "Operator",
+    "added_at": "2026-05-26T10:21:36.373709Z"
+  },
+  {
+    "id": "f2a135f2-69fe-42cc-a06e-396995e1bfdf",
+    "type": "adGroup",
+    "name": "325483444",
+    "display_name": "325483444",
+    "role": "Admin",
+    "added_at": "2026-05-27T04:19:58.362556Z"
+  }
+]

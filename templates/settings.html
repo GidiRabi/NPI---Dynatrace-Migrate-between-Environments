@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Settings — NPI{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <!-- Left: Users & Groups -->
+  <div class="col-lg-7 animate-in">
+    <div class="card">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="card-section-title mb-0">Users &amp; groups</div>
+          <button class="btn btn-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">Add</button>
+        </div>
+        <div class="table-wrapper">
+          <table class="table">
+            <thead><tr><th>Type</th><th>Name</th><th>Role</th><th></th></tr></thead>
+            <tbody id="usersBody">
+              {% for u in users %}
+              <tr data-id="{{ u.id }}">
+                <td><span class="badge badge-secondary">{{ 'Group' if u.type == 'adGroup' else 'User' }}</span></td>
+                <td class="text-mono">{{ u.name }}</td>
+                <td>
+                  <select class="form-select form-select-sm role-select" style="width:8rem">
+                    <option {% if u.role == 'Admin' %}selected{% endif %}>Admin</option>
+                    <option {% if u.role == 'Operator' %}selected{% endif %}>Operator</option>
+                    <option {% if u.role == 'Viewer' %}selected{% endif %}>Viewer</option>
+                  </select>
+                </td>
+                <td class="text-end">
+                  <button class="btn btn-outline-danger btn-sm remove-user">Remove</button>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Appearance, System, Diagnostics -->
+  <div class="col-lg-5">
+    <!-- Appearance -->
+    <div class="card mb-3 animate-in">
+      <div class="card-body">
+        <div class="card-section-title">Appearance</div>
+        <div class="d-flex gap-2" id="themeOptions">
+          <div class="theme-option" data-theme-value="light">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span class="theme-option-label">Light</span>
+          </div>
+          <div class="theme-option" data-theme-value="dark">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="theme-option-label">Dark</span>
+          </div>
+          <div class="theme-option" data-theme-value="system">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span class="theme-option-label">System</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="card mb-3 animate-in">
+      <div class="card-body">
+        <div class="card-section-title">System status</div>
+        <div id="sysStatus" style="font-size:.8125rem;color:var(--text-secondary)">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Diagnostics -->
+    <div class="card animate-in">
+      <div class="card-body">
+        <div class="card-section-title">Diagnostics</div>
+        <button id="btnReload" class="btn btn-secondary btn-sm mb-3">Reload config.json + users.json</button>
+        <pre id="configInfo" style="background:var(--bg-inset);padding:.75rem;border-radius:var(--radius-md);font-size:.75rem;color:var(--text-secondary);max-height:18rem;overflow:auto;margin:0;border:1px solid var(--border-default)">…</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add user modal -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title">Add user or group</h6>
+        <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label">Type</label>
+        <select id="newType" class="form-select mb-3">
+          <option value="adGroup">AD Group</option>
+          <option value="adUser">AD User</option>
+        </select>
+        <label class="form-label">Name (sAMAccountName or group CN)</label>
+        <input id="newName" class="form-control mb-3" />
+        <label class="form-label">Role</label>
+        <select id="newRole" class="form-select">
+          <option>Viewer</option><option>Operator</option><option>Admin</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" id="btnAddUser">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ root_path }}/static/js/settings.js"></script>
+{% endblock %}

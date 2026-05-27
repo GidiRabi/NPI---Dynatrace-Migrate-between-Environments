@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Sign in — NPI{% endblock %}
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card animate-in">
+    <div class="card">
+      <div class="card-body">
+        <div class="login-title">Sign in</div>
+        <p class="text-muted mb-4" style="font-size:.875rem">Use your AD account, or the local admin if configured.</p>
+
+        {% if error %}
+        <div class="alert alert-danger mb-3" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ root_path }}/login" autocomplete="off">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input class="form-control" name="username" required autofocus />
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input class="form-control" name="password" type="password" required />
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Sign in</button>
+        </form>
+
+        <hr class="divider" style="margin:1.5rem 0" />
+        <p class="text-muted mb-0" style="font-size:.8125rem">
+          Active Directory authentication is <strong>{{ 'enabled' if ad_enabled else 'disabled' }}</strong>.
+          {% if not ad_enabled %}Local admin only.{% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

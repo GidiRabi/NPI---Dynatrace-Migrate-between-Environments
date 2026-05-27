@@ -1,0 +1,46 @@
+{
+  "_comment": "Edit this file to configure the NPI tool. After changes, restart via run.bat or 'Restart-ScheduledTask -TaskName NPI'.",
+
+  "host": "127.0.0.1",
+  "port": 7180,
+  "root_path": "/NPI",
+
+  "_auth_comment": "Set ad_enabled=true to require login; users authenticate against AD. When false, the site auto-logs you in as the local admin (no login screen, full access).",
+  "auth": {
+    "ad_enabled": false,
+    "local_admin_username": "Admin",
+    "local_admin_password": "Admin",
+    "super_admin_username": "325483444",
+    "session_secret": "cRbGOiD2UtpT974xLM6FJQK5ySChslwXNkWe0VIdzmnfZoP18Yj3uqBrvEAaHg",
+    "session_hours": 8,
+    "ad": {
+      "domain": "MEHMAIL",
+      "ldap_server": "10.18.72.100",
+      "ldap_port": 636,
+      "use_ssl": true,
+      "base_dn": "DC=mehmail,DC=loc",
+      "bind_dn": "CN=AD Read,CN=Users,DC=mehmail,DC=loc",
+      "bind_password": "REPLACE_WITH_SERVICE_ACCOUNT_PASSWORD"
+    }
+  },
+
+  "_dynatrace_comment": "BaseUrl + EnvId form the API URL: {base_url}/{env_id}/api/...  Tokens are baked in here for offline use.",
+  "dynatrace": {
+    "base_url": "https://dynatrace/e",
+    "request_timeout_seconds": 30,
+    "environments": {
+      "PROD": {
+        "env_id": "prod-env-id-001",
+        "api_token": "PASTE_PROD_API_TOKEN_HERE"
+      },
+      "TEST": {
+        "env_id": "test-env-id-002",
+        "api_token": "PASTE_TEST_API_TOKEN_HERE"
+      },
+      "DEV": {
+        "env_id": "dev-env-id-003",
+        "api_token": "PASTE_DEV_API_TOKEN_HERE"
+      }
+    }
+  }
+}
